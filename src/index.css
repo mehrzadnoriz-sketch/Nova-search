@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-fa: "Vazirmatn", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Outfit", "Vazirmatn", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #f7f8fc;
+  --canvas-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f9;
+  --surface-subtle: #eef1f7;
+  --ink: #0b1020;
+  --ink-secondary: #434d68;
+  --ink-muted: #687391;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(124, 58, 237, 0.32);
+  --accent: #7c3aed;
+  --accent-bright: #9333ea;
+  --accent-glow: rgba(124, 58, 237, 0.22);
+  --accent-soft: rgba(124, 58, 237, 0.08);
+  --link: #4f46e5;
+  --link-hover: #6d28d9;
+}
+
+.dark {
+  --canvas: #04060d;
+  --canvas-elevated: #080d1d;
+  --surface: #0b1224;
+  --surface-hover: #121b35;
+  --surface-subtle: #0f172d;
+  --ink: #f4f5fb;
+  --ink-secondary: #aab4cf;
+  --ink-muted: #7682a2;
+  --border: rgba(167, 139, 250, 0.14);
+  --border-strong: rgba(168, 85, 247, 0.48);
+  --accent: #9333ea;
+  --accent-bright: #a855f7;
+  --accent-glow: rgba(168, 85, 247, 0.35);
+  --accent-soft: rgba(147, 51, 234, 0.14);
+  --link: #a5b4fc;
+  --link-hover: #d8b4fe;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.bg-canvas {
+  background-color: var(--canvas);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface-hover:hover {
+  background-color: var(--surface-hover);
+}
+
+.bg-surface-subtle {
+  background-color: var(--surface-subtle);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-ink-secondary {
+  color: var(--ink-secondary);
+}
+
+.text-ink-muted {
+  color: var(--ink-muted);
+}
+
+.border-hairline {
+  border-color: var(--border);
+}
+
+.text-link {
+  color: var(--link);
+}
+
+.text-link:hover {
+  color: var(--link-hover);
+}
+
+.font-display-nova {
+  font-family: var(--font-display);
+}
+
+.nova-search-shell {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px -18px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .nova-search-shell {
+  background-color: rgba(11, 18, 36, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nova-search-shell:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft),
+    0 18px 50px -16px var(--accent-glow);
+}
+
+.nova-btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #6366f1 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 24px -6px rgba(147, 51, 234, 0.52);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 30px -4px rgba(168, 85, 247, 0.65);
+}
+
+.nova-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.nova-glass-panel {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.dark .nova-glass-panel {
+  background-color: rgba(9, 15, 31, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.nova-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.12) 0%,
+    rgba(167, 139, 250, 0.18) 50%,
+    rgba(148, 163, 184, 0.12) 100%
+  );
+  background-size: 200% 100%;
+  animation: novaShimmer 1.5s linear infinite;
+}
+
+@keyframes novaShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes novaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes novaVoicePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+@keyframes novaWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-nova-in {
+  animation: novaFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-nova-delay-1 {
+  animation: novaFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.animate-nova-delay-2 {
+  animation: novaFadeIn 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-voice-ring {
+  animation: novaVoicePulse 1.4s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: novaWave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nova-in,
+  .animate-nova-delay-1,
+  .animate-nova-delay-2,
+  .animate-voice-ring,
+  .animate-wave,
+  .nova-skeleton {
+    animation: none !important;
+  }
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.24);
+}

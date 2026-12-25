@@ -1,0 +1,6 @@
+{
+  "name": "NOVA SEARCH",
+  "description": "A modern, luxury bilingual (Persian & English) web search engine powered by live internet grounding with web, image, video, and news search, voice input, history, and bookmarks.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
